@@ -36,7 +36,18 @@ def computer_move(grid, player_token, robotoken, selected_strat=None):
         slapitin = random.choice(not_full_cols)
         player_move(slapitin, robotoken, grid)
 
+# ok so for now im going toadd a win check and THEN run def, i just wish i didnt put a rand into offensive but its honsetly too late to save that now
     elif selected_strat == "def" : 
+
+        for col in not_full_cols:
+            for x in range(len(grid) - 1, -1, -1):
+                if grid[x][col] == "|   |":
+                    grid[x][col] = "| " + robotoken + " |"
+                    if check_win(grid) == "| " + robotoken + " |":
+                        return "robo win"
+                    grid[x][col] = "|   |"
+                    break
+
         for col in not_full_cols:
             for x in range(len(grid) - 1, -1, -1):
                 if grid[x][col] == "|   |":
@@ -47,6 +58,9 @@ def computer_move(grid, player_token, robotoken, selected_strat=None):
                     grid[x][col] = "|   |"
                     break
         computer_move(grid, player_token, robotoken, selected_strat="off") # for  som reason i wrote offensive lmao
+
+
+        # ok so my main issue with defensive is that it WONT end the game if possible....
     # insane nested func reference
     elif selected_strat == "bal":
         for col in not_full_cols:
@@ -87,7 +101,7 @@ def check_win(grid):
                 # slime me OUT alr
 
             if row + 3 < len(grid) and column + 3 < len(grid[0]):
-                if checkme == grid[row + 1][column + 1] and checkme == grid[row + 2][column + 2] and checme == grid[row + 3][column + 3]:
+                if checkme == grid[row + 1][column + 1] and checkme == grid[row + 2][column + 2] and checkme == grid[row + 3][column + 3]: # bro holy spelling
                     return checkme
             
             if row -3 >= 0 and column + 3 < len(grid[0]):
@@ -97,7 +111,7 @@ def check_win(grid):
             # by letting them choose token to be more than 1 char, it'll set this entire algo off
             # NOTE NOTE NOTE req tokens to be ONE char length specifically
             
-            return False
+    return False # I FOUND YOU YOU EVIL LLITTLE BUG
 
 def something_important_later():
     pass
@@ -115,6 +129,7 @@ def mainloop():
     ai_token = "⊛" # doomscrolled wikipedia for something VERY niche
 
     # need to lock in so bad rn
+    # happy birthday to 500 bugs or som
 
     while ongoing == True:
         print("were doing connect 4")
@@ -126,7 +141,7 @@ def mainloop():
             if check_win(grid) == token:
                 print("YO WON") # NOTE NOTE NOTE 
                 # NOTE NOTE NOTE YOU MUST MAKE WIN FUNC ACTUALLY CHECK WHO WINS, NOT JUST A WIN IN GENERAL
-            computer_move(grid, token, ai_token, selected_strat="off")
+            computer_move(grid, token, ai_token, selected_strat="def")
             if check_win(grid) == "| " + ai_token + " |":
                 print("you louse")
 
