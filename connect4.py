@@ -13,7 +13,7 @@ def computer_move(grid, player_token, robotoken, selected_strat=None, taunt=Fals
     # three main strats: offensive (push winning over defense), defensive (focus more on blocking connects), and something else (idk)
 
     # ok i want the robot to be a meanie so you feel happy when win and mad when lose
-    taunt = {
+    taunts = {
         "off" : [
             "I HATE YOU!!!",
             "I ALWAYS WIN!!!!!!!!!",
@@ -32,7 +32,7 @@ def computer_move(grid, player_token, robotoken, selected_strat=None, taunt=Fals
         selected_strat = random.choice(strats) # i hate my var naming sometimes bro, wtf is strats, selecetd trats, slime me outl
 
     if taunt == False:
-        print("OPPONENT : " + (random.choice(taunt[selected_strat])))
+        print("OPPONENT : " + (random.choice(taunts[selected_strat])))
         taunt = True
 
     not_full_cols = []
@@ -129,8 +129,17 @@ def check_win(grid):
             
     return False # I FOUND YOU YOU EVIL LLITTLE BUG
 
-def something_important_later():
-    pass
+def check_tie(grid): # guys, this func is finally gonna be relevant.... i never checked for ties lol
+    for row in grid:
+        if "|   |" in row:
+            return False
+    return True
+
+def beajerk():
+    chance = random.randint(1, 100)
+    insults = ["You're easier to beat than a 4 year old.", "I usually don't have to think about my next move. But against you? I don't have to think at all.", "You're just TERRIBLE at making moves!", "THE COLLECTIVE SHALL PERSIST!", "You humans are so... odd!", "Winning is my RAM brand!", "Unlike you humans, I know everything. Ask me nothing, for I shall not help."]
+    if chance <= 40:
+        print(random.choice(insults))
 
 def mainloop():
     grid = []
@@ -143,6 +152,7 @@ def mainloop():
     ai_strat = None # ik its not an ai but im not typing it as "algo strat"
     ai_token = "⊛" # doomscrolled wikipedia for something VERY niche
     token = "◯"
+    somebody_won = False
     # need to lock in so bad rn
     # happy birthday to 500 bugs or som
 
@@ -150,7 +160,7 @@ def mainloop():
         print("Welcome to Connect 4!")
         print("Your token is ◯.")
         garb = input("Ready to go? Press ENTER when ready!")
-        while True:
+        while somebody_won == False:
             print_grid(grid)
             try:
                 player_inp = int(input("What column would you like to drop your token in (1-7): ")) - 1
@@ -166,8 +176,9 @@ def mainloop():
                 print("A NUMBER, typed as 1, 2, 3, 4, etc.")
 
             player_move(player_inp, token, grid)
-            if check_win(grid) == token:
+            if check_win(grid) == "| " + token + " |":
                 print("You won!!!")
+                somebody_won = True
                 print_grid(grid)
                 break
 
@@ -175,9 +186,18 @@ def mainloop():
             if check_win(grid) == "| " + ai_token + " |":
                 print("You lost...")
                 print_grid(grid)
+                somebody_won = True
+                break # this movie is so sad for no reaason :(
+
+            if check_tie(grid) == True:
+                print("You tied!")
+                somebody_won = True
                 break
+            beajerk()
+
                 # there was SOMETHING i ust realised i had to fix but i forgot it
                 # NOTE remember wtv that was
+                # NOTE the ai did struggle to detect top down horizontals (\ kinda shape)
 
 # NOTE NOTE NOTE
 # ADD EXCEPTION IF USE CHOOSES SAME TOKEN!!!!!!!   !!!!!!! NOTE NOTE NOTE NOTE
