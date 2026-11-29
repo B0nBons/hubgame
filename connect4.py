@@ -2,6 +2,7 @@ import random
 # for random column drops
 
 def print_grid(grid):
+    print("| 1 | | 2 | | 3 | | 4 | | 5 | | 6 | | 7 |")
     for row in grid:
         print(*row)
         # the star unpacks it (asterik but ykwim)
@@ -30,8 +31,9 @@ def computer_move(grid, player_token, robotoken, selected_strat=None, taunt=Fals
     if selected_strat == None:
         selected_strat = random.choice(strats) # i hate my var naming sometimes bro, wtf is strats, selecetd trats, slime me outl
 
-    print("OPPONENT : " + (random.choice(taunt[selected_strat])))
-    taunt = True
+    if taunt == False:
+        print("OPPONENT : " + (random.choice(taunt[selected_strat])))
+        taunt = True
 
     not_full_cols = []
     for col in range(len(grid[0])):
@@ -140,25 +142,42 @@ def mainloop():
     player_win = None
     ai_strat = None # ik its not an ai but im not typing it as "algo strat"
     ai_token = "⊛" # doomscrolled wikipedia for something VERY niche
-
+    token = "◯"
     # need to lock in so bad rn
     # happy birthday to 500 bugs or som
 
     while ongoing == True:
         print("Welcome to Connect 4!")
-        token = input("One character for token ")
+        print("Your token is ◯.")
+        garb = input("Ready to go? Press ENTER when ready!")
         while True:
             print_grid(grid)
-            player_inp = int(input("What column would you like to place your token in ")) - 1
+            try:
+                player_inp = int(input("What column would you like to drop your token in (1-7): ")) - 1
+                if player_inp < 0 or player_inp >= len(grid[0]):
+                    print("That is out of bounds. Choose somewhere else. Preferably in the bounds.")
+                    continue
+                elif grid[0][player_inp] != "|   |":
+                    print("that column is full. Choose one that isn't.")
+                    continue
+                
+                
+            except ValueError:
+                print("A NUMBER, typed as 1, 2, 3, 4, etc.")
+
             player_move(player_inp, token, grid)
             if check_win(grid) == token:
                 print("You won!!!")
+                print_grid(grid)
                 break
 
             computer_move(grid, token, ai_token, selected_strat="def", taunt=False)
             if check_win(grid) == "| " + ai_token + " |":
                 print("You lost...")
+                print_grid(grid)
                 break
+                # there was SOMETHING i ust realised i had to fix but i forgot it
+                # NOTE remember wtv that was
 
 # NOTE NOTE NOTE
 # ADD EXCEPTION IF USE CHOOSES SAME TOKEN!!!!!!!   !!!!!!! NOTE NOTE NOTE NOTE
@@ -167,3 +186,4 @@ def mainloop():
 # just found a fun new button, on chromebooks, you can make websites into apps????/ very weird but cool
 mainloop()
 # ok now were gonna make the code nice and not look super ugly ykwim
+# im crying, i just realised that ive not worked on ANY other games. all of my life has just gone to connect4. forget gamehub, this is competitive connect4, with a connect score (tm)
