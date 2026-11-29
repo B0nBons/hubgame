@@ -6,18 +6,33 @@ def print_grid(grid):
         print(*row)
         # the star unpacks it (asterik but ykwim)
 
-def computer_move(grid, player_token, robotoken, selected_strat=None):
+def computer_move(grid, player_token, robotoken, selected_strat=None, taunt=False):
     # logically this should account for player moves, add this after everything else works tho
     # ok im usin my brain now guys, we are SO making the BEST algo (top ten lies)
     # three main strats: offensive (push winning over defense), defensive (focus more on blocking connects), and something else (idk)
+
+    # ok i want the robot to be a meanie so you feel happy when win and mad when lose
+    taunt = {
+        "off" : [
+            "I HATE YOU!!!",
+            "I ALWAYS WIN!!!!!!!!!",
+            "Don't be TOO offended when i WIN."
+        ],
+        "def" : [
+            "You might win. Anything can happen!",
+            "You got this. Mostly.",
+            "You're not very cautious..."
+        ]
+        # bal isnt really meant to be usedm so the only one being used for now is likely def since it works the best imo
+    }
     
     strats = ["off", "def", "bal"] # balanced ig, maybe just randomranint for that one
     if selected_strat == None:
-        selected_strat = random.choice(strats) # i hate my var naming sometimes bro, wtf is strats, selecetd trats, slime me out
-        # sorry guys my life has just been really shitty for these past few days
-        # i wont go into the details of it but it has made me write a ton of nonsensical code
-        # now my keyboard is all wet and snotty lol
-    
+        selected_strat = random.choice(strats) # i hate my var naming sometimes bro, wtf is strats, selecetd trats, slime me outl
+
+    print("OPPONENT : " + (random.choice(taunt[selected_strat])))
+    taunt = True
+
     not_full_cols = []
     for col in range(len(grid[0])):
         if grid[0][col] == '|   |': # its 3 spaces total
@@ -57,8 +72,7 @@ def computer_move(grid, player_token, robotoken, selected_strat=None):
                         return None # bc blocked doesnt warrant msg unless its for a goofy lil taunt
                     grid[x][col] = "|   |"
                     break
-        computer_move(grid, player_token, robotoken, selected_strat="off") # for  som reason i wrote offensive lmao
-
+        computer_move(grid, player_token, robotoken, selected_strat="off", taunt=True) # for  som reason i wrote offensive lmao
 
         # ok so my main issue with defensive is that it WONT end the game if possible....
     # insane nested func reference
@@ -119,8 +133,7 @@ def something_important_later():
 def mainloop():
     grid = []
     for x in range(6):
-        grid.append(["|   |", "|   |", "|   |", "|   |", "|   |", "|   |" ])
-    print_grid(grid)
+        grid.append(["|   |", "|   |", "|   |", "|   |", "|   |", "|   |", "|   |" ]) # turns out its 7 cols, oops
 
     # for for loop, also going to have an internal strategy method for the robot
     ongoing = True
@@ -132,18 +145,20 @@ def mainloop():
     # happy birthday to 500 bugs or som
 
     while ongoing == True:
-        print("were doing connect 4")
+        print("Welcome to Connect 4!")
         token = input("One character for token ")
         while True:
             print_grid(grid)
             player_inp = int(input("What column would you like to place your token in ")) - 1
             player_move(player_inp, token, grid)
             if check_win(grid) == token:
-                print("YO WON") # NOTE NOTE NOTE 
-                # NOTE NOTE NOTE YOU MUST MAKE WIN FUNC ACTUALLY CHECK WHO WINS, NOT JUST A WIN IN GENERAL
-            computer_move(grid, token, ai_token, selected_strat="def")
+                print("You won!!!")
+                break
+
+            computer_move(grid, token, ai_token, selected_strat="def", taunt=False)
             if check_win(grid) == "| " + ai_token + " |":
-                print("you louse")
+                print("You lost...")
+                break
 
 # NOTE NOTE NOTE
 # ADD EXCEPTION IF USE CHOOSES SAME TOKEN!!!!!!!   !!!!!!! NOTE NOTE NOTE NOTE
@@ -151,3 +166,4 @@ def mainloop():
 
 # just found a fun new button, on chromebooks, you can make websites into apps????/ very weird but cool
 mainloop()
+# ok now were gonna make the code nice and not look super ugly ykwim
