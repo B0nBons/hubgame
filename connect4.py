@@ -199,11 +199,8 @@ def mainloop():
                 # NOTE remember wtv that was
                 # NOTE the ai did struggle to detect top down horizontals (\ kinda shape)
 
-# NOTE NOTE NOTE
-# ADD EXCEPTION IF USE CHOOSES SAME TOKEN!!!!!!!   !!!!!!! NOTE NOTE NOTE NOTE
-# im typing note bc it goes a differnet colour for some reason lol
 
-# just found a fun new button, on chromebooks, you can make websites into apps????/ very weird but cool
-mainloop()
-# ok now were gonna make the code nice and not look super ugly ykwim
-# im crying, i just realised that ive not worked on ANY other games. all of my life has just gone to connect4. forget gamehub, this is competitive connect4, with a connect score (tm)
+# mainloop()
+
+
+# we are DONE with connect4, i honestly dont think theres much else we can add in or anything

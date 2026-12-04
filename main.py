@@ -9,7 +9,7 @@ import time
 def main():
     pass
 
-if "__name__" == __main__:
+if __name__ == '__main__':
     pass
 
 # ok chat enter key IS working now
