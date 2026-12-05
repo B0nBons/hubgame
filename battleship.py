@@ -12,9 +12,13 @@ def make_board():
     return board 
 
 def print_board(board):
-    print("1 2 3 4 5 6 7 8 9 10")
+    print("     1   2   3   4   5   6   7   8   9  10")
+    print("   ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐") # finding the matching set for this was the biggest pain ever
+    letters = "ABCDEFGHIJ"
+    letternum = 0
     for row in board:
-        print(*row)
+        print(" ", letters[letternum],*row, "")
+        letternum += 1
 
 def validate_ship_placement():
     pass
