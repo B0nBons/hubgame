@@ -31,6 +31,34 @@ def place_ship(board, row, col, length, vert_or_horiz): # so i learned you CAN p
                 return False
         for i in range(length):
             board[row][col + i] = " S " # no clue how else to do it, but first for loop checks if theres anymore boats neearby
+        return board
+
+    elif vert_or_horiz == "V":
+        if row + length > 10:
+            return False
+        for i in range(length):
+            if board[row + i][col] == " S ":
+                return False
+        for i in range(length):
+            board[row][col + i] = " S "
+    return board
+# ok given this mostly works, we now have to make the computer be able to slap in ships, which honestly sounds like a big pain
+
+def computer_ships(board):
+    ship_lengths = [5, 4, 3, 3, 2]
+    for length in ship_lengths:
+        placed_ship = False
+        while placed_ship == False:
+            row = random.randint(0, 9)
+            col = random.randint(0, 9)
+            direction = random.randint(1, 2)
+            if direction == 1:
+                direction = "H"
+            else:
+                direction = "V"
+            sucess = place_ship(board, row, col, length, direction)
+            if sucess != False:
+                placed_ship = True
     return board
 
 def iii():
