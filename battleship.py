@@ -61,10 +61,55 @@ def computer_ships(board):
                 placed_ship = True
     return board
 
+def ai_ships(targets, player_board):
+    # i lowk love writing the algos for these, even tho theyll prolly be super irrelevant to anything else
+    if len(targets) == 0:
+        while True:
+            row = random.randint(0, 9)
+            col = random.randint(0, 9)
+            if player_board[row][col] in [" S ", " - "]:
+                break
+    else:
+        while len(targets) > 0:
+            target_coords = targets.pop()
+            row = target_coords[0]
+            col = target_coords[1] # omg i just realised that it would be so cute to have little pixel art things in readme NOTE NOTE do THIS
+            if player_board[row][col] in [" - ", " S "]:
+                break
+        # im very unsure about this function working at all how i think it will
+        # we ball though
+        else:
+            while True:
+                row = random.randint(0,9)
+                col = random.randint(0,9)
+                if player_board[row][col] in [" - ", " S "]: # i literally should have just made a var with - and s in it, im so tired of typing this one phrase 500 times
+                    break
+    letters = "ABCDEFGHIJ"
+    row_letter = letters[row] # yo whys it so much eaier to just do this instead of translating letter to num
+
+    if player_board[row][col] == " S ":
+        print(f"The ENEMY fleet fires at {row_letter}{col + 1}... and HITS a ship!")
+        player_board[row][col] = " X "
+        if row - 1 >= 0 and player_board[row - 1][col] in [" - ", " S "]: # yeah get ready for the four MOST repetitive if statements youve ever seen..............
+            targets.append([row - 1, col])
+        if row + 1 <= 9 and player_board[row + 1][col] in [" S ", " - "]:
+            targets.append([row + 1, col])
+        if col - 1 >= 0 and player_board[row][col - 1] in [" S ", " - "]:
+            targets.append([row, col - 1])
+        if col + 1 <= 0 and player_board[row][col + 1] in [" S ", " - "]:
+            targets.append([row, col + 1])
+        # this is genuinely such bad code lmao
+
+        return True
+    else:
+        print(f"The ENEMY fleet fires at {row_letter}{col + 1}... and MISSES!")
+        player_board[row][col] = " O "
+        return False
 # i was gonna make a checkwin func but i just realised id have to pass a ton of things to the func so i think mainloop is just  gonna become a massive func
 
 def mainloop():
     ships = [5, 4, 3, 3, 2]
+    ai_targets = [] # im defining it here bc i remember something vaugely about it being better to define lists that transcend the function out of it (this is such a bad explaination but ykwim???????)
     letters = "ABCDEFGHIJ" # i literally just realised i couldve just done a for loop by adding letters and going through them, literally a like 5 line solution to the if/elif hell, its kinda too late but i might work on it/revamp that part of the code later
     hits = 0
     total_hits = 17 # basically if 17 hits can be counted, the player mustve hit all ships
@@ -181,7 +226,7 @@ def mainloop():
         if hits == total_hits:
             print("You sank all of the enemy ships!")
             break
-        
+
 # idk what igg will be so bye bye func
 
 mainloop()
