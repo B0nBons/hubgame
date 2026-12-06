@@ -40,7 +40,7 @@ def place_ship(board, row, col, length, vert_or_horiz): # so i learned you CAN p
             if board[row + i][col] == " S ":
                 return False
         for i in range(length):
-            board[row][col + i] = " S "
+            board[row + i][col] = " S " # im crine why am i ap chud
     return board
 # ok given this mostly works, we now have to make the computer be able to slap in ships, which honestly sounds like a big pain
 
@@ -61,10 +61,18 @@ def computer_ships(board):
                 placed_ship = True
     return board
 
+def mainloop():
+    while True:
+        try:
+            coords = input("Where would you like to put yout ship? ").strip()
+            letter = coords[0].upper()
+            number = int(coords[1]) - 1
+        except ValueError:
+            pass
+
 def iii():
     pass
 
 board = make_board()
-print_board(board)
-board = place_ship(board, 2, 1, 4, "H")
+board = computer_ships(board) # this makes it sound like the computer is shipping a board
 print_board(board)
