@@ -63,15 +63,51 @@ def computer_ships(board):
 
 def mainloop():
     while True:
+        ships = [5, 4, 3, 3, 2]
         try:
-            coords = input("Where would you like to put yout ship? ").strip()
-            letter = coords[0].upper()
-            number = int(coords[1]) - 1
+            for ship in ships:
+
+                coords = input("Where would you like to put your ship? ").strip().upper()
+                # i literally just realised that 10 is on the grid...... meaning i have to use list splicing
+                # when i learned that 4 years ago, i hated it, but perhaps ill like it now?
+                letter = coords[0].upper()
+                number = int(coords[1:]) #  one to end
+                # ok so after doing that it wasnt too bad so idfk why i was such a chud about it
+                # now the issue is i have NO idea how to make the number be  correlated to a letter
+                # so............... prepare for the WORST toby fox ah code ever
+                if letter == "A":
+                    row = 0
+                elif letter == "B": 
+                    row = 1
+                elif letter == "C":
+                    row = 2
+                elif letter == "D":
+                    row = 3 # omg i feel like such a chud rn
+                elif letter == "E": 
+                    row = 4
+                elif letter == "F":
+                    row = 5
+                elif letter == "G": # i have to go to J
+                    row = 6
+                elif letter == "H":
+                    row = 7
+                elif letter == "I":
+                    row = 8
+                elif letter == "J":
+                    row = 9
+
+                place_ship()
+                direction = input("What direction would you like to place your ship in? ")
+                if direction not in ["V", "H"]:
+                    raise ValueError
+
+                sucess = place_ship(board, row, number - 1, 1, direction)
+                
+
         except ValueError:
             pass
 
-def iii():
-    pass
+# idk what igg will be so bye bye func
 
 board = make_board()
 board = computer_ships(board) # this makes it sound like the computer is shipping a board
