@@ -64,51 +64,59 @@ def computer_ships(board):
 def mainloop():
     while True:
         ships = [5, 4, 3, 3, 2]
+        player_board = make_board()
+        computer_board = computer_ships(make_board())
         try:
             for ship in ships:
+                while True:
+                    print_board(player_board)
+                    coords = input("Where would you like to put your ship? (A1, B2, etc) ").strip().upper()
+                    # i literally just realised that 10 is on the grid...... meaning i have to use list splicing
+                    # when i learned that 4 years ago, i hated it, but perhaps ill like it now?
+                    letter = coords[0].upper()
+                    number = int(coords[1:]) #  one to end
+                    # ok so after doing that it wasnt too bad so idfk why i was such a chud about it
+                    # now the issue is i have NO idea how to make the number be  correlated to a letter
+                    # so............... prepare for the WORST toby fox ah code ever
+                    if letter == "A":
+                        row = 0
+                    elif letter == "B": 
+                        row = 1
+                    elif letter == "C":
+                        row = 2
+                    elif letter == "D":
+                        row = 3 # omg i feel like such a chud rn
+                    elif letter == "E": 
+                        row = 4
+                    elif letter == "F":
+                        row = 5
+                    elif letter == "G": # i have to go to J
+                        row = 6
+                    elif letter == "H":
+                        row = 7
+                    elif letter == "I":
+                        row = 8
+                    elif letter == "J":
+                        row = 9
 
-                coords = input("Where would you like to put your ship? ").strip().upper()
-                # i literally just realised that 10 is on the grid...... meaning i have to use list splicing
-                # when i learned that 4 years ago, i hated it, but perhaps ill like it now?
-                letter = coords[0].upper()
-                number = int(coords[1:]) #  one to end
-                # ok so after doing that it wasnt too bad so idfk why i was such a chud about it
-                # now the issue is i have NO idea how to make the number be  correlated to a letter
-                # so............... prepare for the WORST toby fox ah code ever
-                if letter == "A":
-                    row = 0
-                elif letter == "B": 
-                    row = 1
-                elif letter == "C":
-                    row = 2
-                elif letter == "D":
-                    row = 3 # omg i feel like such a chud rn
-                elif letter == "E": 
-                    row = 4
-                elif letter == "F":
-                    row = 5
-                elif letter == "G": # i have to go to J
-                    row = 6
-                elif letter == "H":
-                    row = 7
-                elif letter == "I":
-                    row = 8
-                elif letter == "J":
-                    row = 9
+                    direction = input("What direction would you like to place your ship in? (V/H) ").strip().upper()
+                    if direction not in ["V", "H"]:
+                        raise ValueError
 
-                place_ship()
-                direction = input("What direction would you like to place your ship in? ")
-                if direction not in ["V", "H"]:
-                    raise ValueError
+                    sucess = place_ship(player_board, row, number - 1, ship, direction)
+                    if sucess:
+                        print_board(player_board)
+                        break
+                    # iim assuming this is gonna work how i think it will, so if you enter a bad input, itll just continuously harass you until it gets a good one
 
-                sucess = place_ship(board, row, number - 1, 1, direction)
-                
+                    else:
+                        print("That interferes with on of your already placed ships! Choose a different spot!")
 
-        except ValueError:
-            pass
+        except ValueError, IndexError:
+            print("Please follow the instructions!")
+            print("Your ship placement may not be fully on the board, or you entered a bad input! Note that when placing ships, we use a top-down, left-right method!")
+            
 
 # idk what igg will be so bye bye func
 
-board = make_board()
-board = computer_ships(board) # this makes it sound like the computer is shipping a board
-print_board(board)
+mainloop()
