@@ -63,6 +63,7 @@ def computer_ships(board):
 
 def mainloop():
     ships = [5, 4, 3, 3, 2]
+    letters = "ABCDEFGHIJ" # i literally just realised i couldve just done a for loop by adding letters and going through them, literally a like 5 line solution to the if/elif hell, its kinda too late but i might work on it/revamp that part of the code later
     player_board = make_board()
     computer_board = computer_ships(make_board())
     for ship in ships:
@@ -116,6 +117,42 @@ def mainloop():
                 print("Please follow the instructions!")
                 print("Your ship placement may not be fully on the board, or you entered a bad input! Note that when placing ships, we use a top-down, left-right method!")
 
+    # THIS indentation level is meant to be for the core attack loop
+    player_ping_board = make_board()
+    print("From the depths, a fleet of ghostly ships approaches..!")
+    while True:
+        print("Discovered Enemy Fleet:")
+        print_board(player_ping_board)
+        # i wish i knew a way to split the terminal into two so i could show two boards, ik theres a way but its not gonna be the way i want it
+        try: # player turn has inputs so try in case we need to catch dirty inputs
+            guess = input(f"Where would you like to fire at? (A1-J10) ")
+            row = guess[0]
+            col = int(guess[1:])
+            if row == "A": # yep, its this again (lmao)
+                row = 0
+            elif row == "B":
+                row = 1
+            elif row == "C":
+                row = 2
+            elif row == "D":
+                row = 3
+            elif row == "E":
+                row = 4
+            elif row == "F":
+                row = 5
+            elif row == "G":
+                row = 6
+            elif row == "H":
+                row = 7
+            elif row == "I":
+                row = 8
+            elif row == "J":
+                row = 9
+            else:
+                raise ValueError
+        except ValueError:
+            print("Please enter in the correct format (A1, F5, etc)")
+            
 
 # idk what igg will be so bye bye func
 
