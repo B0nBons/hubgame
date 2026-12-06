@@ -240,6 +240,3 @@ def mainloop():
             break
         print("- - - - - - - - - - - - - - - - - - - - -")
 
-# idk what igg will be so bye bye func
-
-mainloop()

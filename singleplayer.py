@@ -10,6 +10,19 @@ import random
 # anyway, hope he has fun managing that dumpsterfire, while i get to have fun on science team <3
 # this is a very long comment lol, but it only took 4 mins to write bc im so motivated to share the tea with some mysterious person who may not even read it
 # but yeah, i kinda just hate how women in stem are always treated like this, plus ofc im a poc, but yk, it is what it is........................ (but vengeance and fate will come for all the guys on the cs team. IT WILL)
-from connect4 import mainloop
+from connect4 import mainloop as connect_loop
+from battleship import mainloop as battleship_loop
+
+while True:
+    try:
+        print("WELCOME TO GAMEHUB")
+        choice = int(input("As of now, there are 2 games working. Would you like to play (1) Connect 4, or (2) Battleship?").strip())
+        if choice == 1:
+            connect_loop()
+        else:
+            battleship_loop()
+    except ValueError:
+        print("Enter 1, or 2")
+
 
 # the method im gonna be doing is having this file be the main directory for all the games, with error handling, so that main can stay nice and clean
