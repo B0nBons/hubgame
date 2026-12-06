@@ -96,7 +96,7 @@ def ai_ships(targets, player_board):
             targets.append([row + 1, col])
         if col - 1 >= 0 and player_board[row][col - 1] in [" S ", " - "]:
             targets.append([row, col - 1])
-        if col + 1 <= 0 and player_board[row][col + 1] in [" S ", " - "]:
+        if col + 1 <= 9 and player_board[row][col + 1] in [" S ", " - "]: # well, that explains why it wasnt working, i really gotta test my code more before running it and having a crisis over where the bug is
             targets.append([row, col + 1])
         # this is genuinely such bad code lmao
 
@@ -112,6 +112,7 @@ def mainloop():
     ai_targets = [] # im defining it here bc i remember something vaugely about it being better to define lists that transcend the function out of it (this is such a bad explaination but ykwim???????)
     letters = "ABCDEFGHIJ" # i literally just realised i couldve just done a for loop by adding letters and going through them, literally a like 5 line solution to the if/elif hell, its kinda too late but i might work on it/revamp that part of the code later
     hits = 0
+    enemy_hits = 0
     total_hits = 17 # basically if 17 hits can be counted, the player mustve hit all ships
     player_board = make_board()
     computer_board = computer_ships(make_board())
@@ -157,9 +158,10 @@ def mainloop():
                 sucess = place_ship(player_board, row, number - 1, ship, direction)
                 if sucess:
                     print_board(player_board)
+                    print("\n- - - - - - - - - - - - - - - - - -\n") # adding this bc it hurt my eyes to have to see the board be printed again without seperation
                     break
                 else: 
-                    print("That interferes with on of your already placed ships! Choose a different spot!")
+                    print("That interferes with one of your already placed ships! Choose a different spot! Make sure the location even exists!!!")
  # github keeps randomly forcing me to refresh which is so freakn annoying
  # it turns out this is NOT githubs fault, its my wifi, im sorry github
             except ValueError, IndexError:
@@ -224,8 +226,19 @@ def mainloop():
             player_ping_board[row][col] = " O "
     
         if hits == total_hits:
-            print("You sank all of the enemy ships!")
+            print("You sank all of the ENEMY ships!") # idk why but i like when the enemy is cap, kinda brings importance to it
             break
+
+        if ai_ships(ai_targets, player_board): # since it returns true, we just use it to count if the ai hit 17
+            enemy_hits += 1
+
+        print("YOUR FLEET")
+        print_board(player_board)
+
+        if enemy_hits == total_hits:
+            print("The ENEMY sank all of your ships...")
+            break
+        print("- - - - - - - - - - - - - - - - - - - - -")
 
 # idk what igg will be so bye bye func
 
