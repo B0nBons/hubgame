@@ -61,9 +61,13 @@ def computer_ships(board):
                 placed_ship = True
     return board
 
+# i was gonna make a checkwin func but i just realised id have to pass a ton of things to the func so i think mainloop is just  gonna become a massive func
+
 def mainloop():
     ships = [5, 4, 3, 3, 2]
     letters = "ABCDEFGHIJ" # i literally just realised i couldve just done a for loop by adding letters and going through them, literally a like 5 line solution to the if/elif hell, its kinda too late but i might work on it/revamp that part of the code later
+    hits = 0
+    total_hits = 17 # basically if 17 hits can be counted, the player mustve hit all ships
     player_board = make_board()
     computer_board = computer_ships(make_board())
     for ship in ships:
@@ -125,9 +129,10 @@ def mainloop():
         print_board(player_ping_board)
         # i wish i knew a way to split the terminal into two so i could show two boards, ik theres a way but its not gonna be the way i want it
         try: # player turn has inputs so try in case we need to catch dirty inputs
-            guess = input(f"Where would you like to fire at? (A1-J10) ")
+            print("X = HIT | O = MISS | - = UNKNOWN")
+            guess = input(f"Where would you like to fire at? (A1-J10) ").strip().upper()
             row = guess[0]
-            col = int(guess[1:])
+            col = int(guess[1:]) - 1 # NO NO NO I SENSE GITHUB WIFI EXPLODING IN TWO SECONDS NO PLEASE NO NO NOOOOOOOOOOOOO
             if row == "A": # yep, its this again (lmao)
                 row = 0
             elif row == "B":
@@ -147,13 +152,36 @@ def mainloop():
             elif row == "I":
                 row = 8
             elif row == "J":
-                row = 9
+                row = 9 # the BEST code of all time (lies)
             else:
                 raise ValueError
-        except ValueError:
-            print("Please enter in the correct format (A1, F5, etc)")
-            
 
+            if col < 0 or col > 9:
+                raise ValueError
+
+            if  player_ping_board[row][col] != " - ":
+                print("You've already fired there! Choose a different spot. ")
+                continue # yeah i really hate to say it but continue is REALLY slowly becoming more and more common
+            
+        except ValueError, IndexError:
+            print("Please enter in the correct format (A1, F5, etc)")
+            continue # SECOND continue in barely 10 lines, nooo
+
+        if computer_board[row][col] == " S ":
+            print("...")
+            print("HIT!!!!")
+            computer_board[row][col] = " X "
+            player_ping_board[row][col] = " X "
+            hits += 1
+        else:
+            print("...")
+            print("...Miss.")
+            player_ping_board[row][col] = " O "
+    
+        if hits == total_hits:
+            print("You sank all of the enemy ships!")
+            break
+        
 # idk what igg will be so bye bye func
 
 mainloop()
