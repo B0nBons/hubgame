@@ -164,7 +164,7 @@ def mainloop():
                     print("That interferes with one of your already placed ships! Choose a different spot! Make sure the location even exists!!!")
  # github keeps randomly forcing me to refresh which is so freakn annoying
  # it turns out this is NOT githubs fault, its my wifi, im sorry github
-            except ValueError, IndexError:
+            except ValueError:
                 print("Please follow the instructions!")
                 print("Your ship placement may not be fully on the board, or you entered a bad input! Note that when placing ships, we use a top-down, left-right method!")
 
@@ -210,7 +210,7 @@ def mainloop():
                 print("You've already fired there! Choose a different spot. ")
                 continue # yeah i really hate to say it but continue is REALLY slowly becoming more and more common
             
-        except ValueError, IndexError:
+        except ValueError:
             print("Please enter in the correct format (A1, F5, etc)")
             continue # SECOND continue in barely 10 lines, nooo
 
