@@ -19,3 +19,12 @@ This brought me to make GameHub! The difference between gamehub, and all those o
 ### Tech Stack
 - Python. I love python, and it was used for all of the code. Everything. EVERY. SINGLE. THING
 - Random (library). This was used for many of the RNG based things, such as taunts... and more. (PLAY THE GAME TO FIND OUT.)
+
+## Installation
+Download the file from releases.
+Open your terminal (ctrl + alt + t)), and navigate to your downloads folder.
+cd ~/Downloads
+Make the file executable
+chmod +x RUNME
+Run the game
+./RUNME
